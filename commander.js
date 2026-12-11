@@ -35,9 +35,14 @@ function afficherProduits(){
     conteneurProduits.appendChild(ligne);
   }
 }
-const  commande=[];
+const sauvegarde=localStorage.getItem("commande");
+const commande=sauvegarde ? JSON.parse(sauvegarde):[];
 const listeCommande=document.getElementById("commande");
 const totalElement=document.getElementById("total");
+
+function sauvegarderCommande(){
+  localStorage.setItem("commande",JSON.stringify(commande));
+}
 
 function ajouterALaCommande(produit){
 const ligne=commande.find(function(article){
@@ -91,6 +96,7 @@ function afficherCommande(){
 
 document.getElementById("vider").addEventListener("click",function(){
   commande.length=0;
+  sauvegarderCommande();
   afficherCommande();
 });
 
