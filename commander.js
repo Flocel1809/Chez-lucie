@@ -55,6 +55,7 @@ const ligne=commande.find(function(article){
   commande.push({nom: produit.nom, prix: produit.prix, quantite: 1});
 }
 
+  sauvegarderCommande();
 afficherCommande();
 }
 
@@ -66,6 +67,7 @@ function retirerDeLaCommande(article){
     commande.splice(position,1);
   }
 
+  sauvegarderCommande();
   afficherCommande();
 }
 
